@@ -1,0 +1,53 @@
+<div class="govuk-container">
+
+  <form #taskForm="ngForm" (ngSubmit)="submitTask(taskForm)">
+
+    <label class="govuk-label">Title</label>
+    <input class="govuk-input" [(ngModel)]="task.title" name="title" required />
+    <div *ngIf="formErrors['title']" class="error-box"> {{ formErrors['title'] }} </div>
+
+    <label class="govuk-label">Description (optional)</label>
+    <textarea class="govuk-textarea" [(ngModel)]="task.description" name="description"></textarea>
+    <!-- <div *ngIf="formErrors['description']" class="error-box"> {{ formErrors['description'] }}     </div> -->
+
+    <label class="govuk-label">Status</label>
+    <input class="govuk-input" [(ngModel)]="task.status" name="status" required />
+    <div *ngIf="formErrors['status']" class="error-box"> {{ formErrors['status'] }}     </div>
+
+    <label class="govuk-label">Due Date/Time</label>
+    <input type="datetime-local"
+           class="govuk-input"
+           [(ngModel)]="task.dueDateTime" name="dueDateTime" required />
+    <div *ngIf="formErrors['dueDateTime']" class="error-box">       {{ formErrors['dueDateTime'] }}     </div>
+
+    <button class="govuk-button" type="submit">Create Task</button>
+  </form>
+
+  <!-- Success message box -->
+  <div *ngIf="successMessage" class="success-box">
+    <h2>{{ successMessage }}</h2>
+    <!--<pre class="govuk-task-details">{{ createdTask | json }}</pre> -->
+	
+  </div>
+
+  <!-- Error message box -->
+  <div *ngIf="errorMessage" class="error-box">
+    <h2>Error</h2>
+    <p>{{ errorMessage }}</p>
+  </div>
+  
+ 
+<div class="task-slider-container" *ngIf="tasks.length > 0">
+  <h3>All Tasks</h3>
+  <div class="task-slider">
+    <div class="task-card" *ngFor="let t of tasks">
+      <h4>{{ t.title }}</h4>
+      <p><strong>Description:</strong> {{ t.description || 'N/A' }}</p>
+      <p><strong>Status:</strong> {{ t.status }}</p>
+      <p><strong>Due:</strong> {{ t.dueDateTime | date:'short' }}</p>
+    </div>
+  </div>
+</div>
+
+
+</div>
